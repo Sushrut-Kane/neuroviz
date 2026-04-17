@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NeuroViz — Interactive ML/DL Visualizer</title>
+  <meta name="description" content="Interactively explore Neural Networks, CNNs, LSTMs, RNNs, Attention, Optimizers, Activation Functions and more with live animations and formula rendering." />
+  <link rel="stylesheet" href="css/style.css" />
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════
+     NAVIGATION
+═══════════════════════════════════════ -->
+<nav id="navbar">
+  <a href="#" class="nav-brand" onclick="showHome()">⚡ NeuroViz</a>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="#" onclick="openLab('perceptron')">Perceptron</a></li>
+    <li><a href="#" onclick="openLab('ann')">ANN</a></li>
+    <li><a href="#" onclick="openLab('cnn')">CNN</a></li>
+    <li><a href="#" onclick="openLab('rnn')">RNN</a></li>
+    <li><a href="#" onclick="openLab('lstm')">LSTM</a></li>
+    <li><a href="#" onclick="openLab('activation')">Activations</a></li>
+    <li><a href="#" onclick="openLab('optimizer')">Optimizers</a></li>
+    <li><a href="#" onclick="openLab('fitting')">Fitting</a></li>
+    <li><a href="#" onclick="openLab('svm')">SVM</a></li>
+    <li><a href="#" onclick="openLab('kmeans')">K-Means</a></li>
+    <li><a href="#" onclick="openLab('backprop')">Backprop</a></li>
+    <li><a href="#" onclick="openLab('transformer')">Attention</a></li>
+    <li><a href="#" onclick="openLab('autoencoder')">Autoencoder</a></li>
+    <li><a href="#" onclick="openLab('dropout')">Dropout</a></li>
+    <li><a href="#" onclick="openLab('loss')">Loss Fns</a></li>
+    <li><a href="#" onclick="openLab('pca')">PCA</a></li>
+    <li><a href="#" onclick="openLab('rf')">Rand Forest</a></li>
+    <li><a href="#" onclick="openLab('regularization')">Regularization</a></li>
+    <li><a href="#" onclick="openLab('gru')">GRU</a></li>
+    <li><a href="#" onclick="openLab('gan')">GAN</a></li>
+  </ul>
+</nav>
+
+<!-- ═══════════════════════════════════════
+     HERO
+═══════════════════════════════════════ -->
+<section id="hero">
+  <canvas id="hero-canvas"></canvas>
+  <div class="hero-content">
+    <span class="badge badge-purple" style="margin-bottom:1.5rem;">✨ 20 Interactive Labs</span>
+    <h1>Visualise <span class="gradient-text">Neural Networks</span><br>Like Never Before</h1>
+    <p>Drag weights, tweak inputs, watch formulas change live. From Perceptrons to Transformers — everything interactive, everything animated.</p>
+    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+      <button class="btn btn-primary" onclick="document.getElementById('lab-grid').scrollIntoView({behavior:'smooth'})">
+        🚀 Explore Labs
+      </button>
+      <button class="btn btn-ghost" onclick="openLab('perceptron')">
+        ⚡ Start with Perceptron
+      </button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">20</div><div class="stat-label">Interactive Labs</div></div>
+      <div class="stat"><div class="stat-num">∞</div><div class="stat-label">Drag & Interact</div></div>
+      <div class="stat"><div class="stat-num">Live</div><div class="stat-label">Formula Updates</div></div>
+      <div class="stat"><div class="stat-num">0</div><div class="stat-label">Setup Required</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     LAB GRID
+═══════════════════════════════════════ -->
+<section id="lab-grid">
+  <div class="section-header">
+    <span class="badge badge-cyan">All Modules</span>
+    <h2 style="margin-top:1rem;">Choose Your <span class="gradient-text">Lab</span></h2>
+    <p>Click any card to enter the interactive visualizer for that concept.</p>
+  </div>
+
+  <div class="lab-grid">
+    <!-- Foundations -->
+    <div class="lab-card" onclick="openLab('perceptron')">
+      <div class="lab-icon" style="background:rgba(124,58,237,0.15);">🧠</div>
+      <span class="badge badge-purple" style="margin-bottom:0.75rem;">Foundations</span>
+      <h3>Perceptron</h3>
+      <p>Drag inputs & weights. Watch z=Σwx+b and activations update live.</p>
+      <div class="lab-tags">
+        <span class="badge badge-purple">Drag Input</span>
+        <span class="badge badge-cyan">Live Formula</span>
+      </div>
+    </div>
+
+    <div class="lab-card" onclick="openLab('backprop')">
+      <div class="lab-icon" style="background:rgba(239,68,68,0.15);">🔄</div>
+      <span class="badge badge-red" style="margin-bottom:0.75rem;">Foundations</span>
+      <h3>Backpropagation</h3>
+      <p>Visualise chain rule, gradient flow, and weight updates step by step.</p>
+      <div class="lab-tags">
+        <span class="badge badge-red">Chain Rule</span>
+        <span class="badge badge-amber">Gradients</span>
+      </div>
+    </div>
+
+    <div class="lab-card" onclick="openLab('loss')">
+      <div class="lab-icon" style="background:rgba(245,158,11,0.15);">📉</div>
+      <span class="badge badge-amber" style="margin-bottom:0.75rem;">Foundations</span>
+      <h3>Loss Functions</h3>
+      <p>MSE, Cross-Entropy, Hinge — drag predictions and see loss landscape.</p>
+      <div class="lab-tags">
+        <span class="badge badge-amber">MSE</span>
+        <span class="badge badge-red">Cross-Entropy</span>
+      </div>
+    </div>
+
+    <!-- Neural Architectures -->
+    <div class="lab-card" onclick="openLab('ann')">
+      <div class="lab-icon" style="background:rgba(6,182,212,0.15);">🔗</div>
+      <span class="badge badge-cyan" style="margin-bottom:0.75rem;">Architecture</span>
+      <h3>ANN — Multi-Layer</h3>
+      <p>Add/remove layers & neurons. Animate forward and backward pass.</p>
+      <div class="lab-tags">
+        <span class="badge badge-cyan">Configurable</span>
+        <span class="badge badge-purple">Animated</span>
+      </div>
+    </div>
+
+    <div class="lab-card" onclick="openLab('cnn')">
+      <div class="lab-icon" style="background:rgba(16,185,129,0.15);">🖼️</div>
+      <span class="badge badge-green" style="margin-bottom:0.75rem;">Architecture</span>
+      <h3>CNN</h3>
+      <p>Drag the 3×3 kernel across an image grid. Watch the feature map build.</p>
+      <div class="lab-tags">
+        <span class="badge badge-green">Kernel Drag</span>
+        <span class="badge badge-cyan">Convolution</span>
+      </div>
+    </div>
+
+    <div class="lab-card" onclick="openLab('rnn')">
+      <div class="lab-icon" style="background:rgba(99,102,241,0.15);">⏩</div>
+      <span class="badge badge-purple" style="margin-bottom:0.75rem;">Architecture</span>
+      <h3>RNN</h3>
+      <p>Unrolled time-step animation. Hidden state flows through sequence.</p>
+      <div class="lab-tags">
+        <span class="badge badge-purple">Time Steps</span>
+        <span class="badge badge-cyan">Hidden State</span>
+      </div>
+    </div>
+
+    <div class="lab-card" onclick="openLab('lstm')">
+      <div class="lab-icon" style="background:rgba(236,72,153,0.15);">🔐</div>
+      <span class="badge badge-red" style="margin-bottom:0.75rem;">Architecture</span>
+      <h3>LSTM</h3>
+      <p>Interactive gates — Forget, Input, Cell, Output. Formula updates live.</p>
+      <div class="lab-tags">
+        <span class="badge badge-red">4 Gates</span>
+        <span class="badge badge-amber">Cell State</span>
+      </div>
+    </div>
+
+    <div class="lab-card" onclick="openLab('gru')">
+      <div class="lab-icon" style="background:rgba(139,92,246,0.15);">⚙️</div>
+      <span class="badge badge-purple" style="margin-bottom:0.75rem;">Architecture</span>
+      <h3>GRU</h3>
+      <p>Simplified gating. Reset & Update gates side-by-side with LSTM.</p>
+      <div class="lab-tags">
+        <span class="badge badge-purple">2 Gates</span>
+        <span class="badge badge-cyan">vs LSTM</span>
+      </div>
+    </div>
+
+    <div class="lab-card" onclick="openLab('autoencoder')">
+      <div class="lab-icon" style="background:rgba(6,182,212,0.15);">🗜️</div>
+      <span class="badge badge-cyan" style="margin-bottom:0.75rem;">Architecture</span>
+      <h3>Autoencoder</h3>
+      <p>Encode → compress → decode. See latent space visualised in 2D.</p>
+      <div class="lab-tags">
+        <span class="badge badge-cyan">Latent Space</span>
+        <span class="badge badge-green">Reconstruct</span>
+      </div>
+    </div>
+
+    <div class="lab-card" onclick="openLab('transformer')">
+      <div class="lab-icon" style="background:rgba(245,158,11,0.15);">🎯</div>
+      <span class="badge badge-amber" style="margin-bottom:0.75rem;">Architecture</span>
+      <h3>Attention / Transformer</h3>
+      <p>Q·K·V attention heatmap. See which tokens attend to which.</p>
+      <div class="lab-tags">
+        <span class="badge badge-amber">Q K V</span>
+        <span class="badge badge-red">Heatmap</span>
+      </div>
+    </div>
+
+    <div class="lab-card" onclick="openLab('gan')">
+      <div class="lab-icon" style="background:rgba(239,68,68,0.15);">🎨</div>
+      <span class="badge badge-red" style="margin-bottom:0.75rem;">Architecture</span>
+      <h3>GAN</h3>
+      <p>Generator vs Discriminator duel. Watch the distributions converge.</p>
+      <div class="lab-tags">
+        <span class="badge badge-red">Generator</span>
+        <span class="badge badge-amber">Discriminator</span>
+      </div>
+    </div>
+
+    <!-- Training -->
+    <div class="lab-card" onclick="openLab('activation')">
+      <div class="lab-icon" style="background:rgba(16,185,129,0.15);">⚡</div>
+      <span class="badge badge-green" style="margin-bottom:0.75rem;">Training</span>
+      <h3>Activation Functions</h3>
+      <p>Sigmoid, ReLU, Tanh, GELU, Swish. Drag x → see output + derivative.</p>
+      <div class="lab-tags">
+        <span class="badge badge-green">7 Functions</span>
+        <span class="badge badge-cyan">Derivative</span>
+      </div>
+    </div>
+
+    <div class="lab-card" onclick="openLab('optimizer')">
+      <div class="lab-icon" style="background:rgba(124,58,237,0.15);">🏁</div>
+      <span class="badge badge-purple" style="margin-bottom:0.75rem;">Training</span>
+      <h3>Optimizers</h3>
+      <p>SGD, Adam, RMSProp race on a loss landscape. Tune learning rate live.</p>
+      <div class="lab-tags">
+        <span class="badge badge-purple">Loss Surface</span>
+        <span class="badge badge-amber">LR Slider</span>
+      </div>
+    </div>
+
+    <div class="lab-card" onclick="openLab('fitting')">
+      <div class="lab-icon" style="background:rgba(239,68,68,0.15);">📊</div>
+      <span class="badge badge-red" style="margin-bottom:0.75rem;">Training</span>
+      <h3>Overfitting / Underfitting</h3>
+      <p>Adjust polynomial degree, noise, data size. Watch bias-variance shift.</p>
+      <div class="lab-tags">
+        <span class="badge badge-red">Bias-Variance</span>
+        <span class="badge badge-green">Live Curves</span>
+      </div>
+    </div>
+
+    <div class="lab-card" onclick="openLab('dropout')">
+      <div class="lab-icon" style="background:rgba(245,158,11,0.15);">💧</div>
+      <span class="badge badge-amber" style="margin-bottom:0.75rem;">Training</span>
+      <h3>Dropout & BatchNorm</h3>
+      <p>Toggle dropout rate. See neurons randomly deactivate each pass.</p>
+      <div class="lab-tags">
+        <span class="badge badge-amber">Dropout</span>
+        <span class="badge badge-cyan">BatchNorm</span>
+      </div>
+    </div>
+
+    <div class="lab-card" onclick="openLab('regularization')">
+      <div class="lab-icon" style="background:rgba(16,185,129,0.15);">⚖️</div>
+      <span class="badge badge-green" style="margin-bottom:0.75rem;">Training</span>
+      <h3>L1 / L2 Regularization</h3>
+      <p>See how L1 sparsifies and L2 shrinks weights. Penalty visualised.</p>
+      <div class="lab-tags">
+        <span class="badge badge-green">L1 Lasso</span>
+        <span class="badge badge-cyan">L2 Ridge</span>
+      </div>
+    </div>
+
+    <!-- Classical ML -->
+    <div class="lab-card" onclick="openLab('svm')">
+      <div class="lab-icon" style="background:rgba(99,102,241,0.15);">🔀</div>
+      <span class="badge badge-purple" style="margin-bottom:0.75rem;">Classical ML</span>
+      <h3>SVM</h3>
+      <p>Drag data points. Watch decision boundary and margin update live.</p>
+      <div class="lab-tags">
+        <span class="badge badge-purple">Hyperplane</span>
+        <span class="badge badge-cyan">Margin</span>
+      </div>
+    </div>
+
+    <div class="lab-card" onclick="openLab('kmeans')">
+      <div class="lab-icon" style="background:rgba(6,182,212,0.15);">🎯</div>
+      <span class="badge badge-cyan" style="margin-bottom:0.75rem;">Classical ML</span>
+      <h3>K-Means Clustering</h3>
+      <p>Click to add points, choose K, watch centroids converge step by step.</p>
+      <div class="lab-tags">
+        <span class="badge badge-cyan">Centroids</span>
+        <span class="badge badge-green">Step-by-Step</span>
+      </div>
+    </div>
+
+    <div class="lab-card" onclick="openLab('rf')">
+      <div class="lab-icon" style="background:rgba(16,185,129,0.15);">🌳</div>
+      <span class="badge badge-green" style="margin-bottom:0.75rem;">Classical ML</span>
+      <h3>Random Forest</h3>
+      <p>Interactive decision tree building. Ensemble voting animation.</p>
+      <div class="lab-tags">
+        <span class="badge badge-green">Decision Tree</span>
+        <span class="badge badge-amber">Voting</span>
+      </div>
+    </div>
+
+    <div class="lab-card" onclick="openLab('pca')">
+      <div class="lab-icon" style="background:rgba(239,68,68,0.15);">📐</div>
+      <span class="badge badge-red" style="margin-bottom:0.75rem;">Classical ML</span>
+      <h3>PCA — Dimensionality Reduction</h3>
+      <p>Drag your data cloud. Watch principal components rotate in 2D.</p>
+      <div class="lab-tags">
+        <span class="badge badge-red">Eigenvectors</span>
+        <span class="badge badge-purple">Projection</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     LAB CONTAINER (modal overlay)
+═══════════════════════════════════════ -->
+<div id="lab-container">
+  <div id="lab-content"></div>
+</div>
+
+<!-- Tooltip -->
+<div class="tooltip" id="tooltip" style="display:none;"></div>
+
+<!-- Scripts -->
+<script src="js/hero.js"></script>
+<script src="js/perceptron.js"></script>
+<script src="js/ann.js"></script>
+<script src="js/cnn.js"></script>
+<script src="js/rnn.js"></script>
+<script src="js/lstm.js"></script>
+<script src="js/gru.js"></script>
+<script src="js/activation.js"></script>
+<script src="js/optimizer.js"></script>
+<script src="js/fitting.js"></script>
+<script src="js/svm.js"></script>
+<script src="js/kmeans.js"></script>
+<script src="js/backprop.js"></script>
+<script src="js/transformer.js"></script>
+<script src="js/autoencoder.js"></script>
+<script src="js/dropout.js"></script>
+<script src="js/loss.js"></script>
+<script src="js/pca.js"></script>
+<script src="js/rf.js"></script>
+<script src="js/regularization.js"></script>
+<script src="js/gan.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
